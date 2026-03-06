@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Goal Countdown</title>
+
+<style>
+
+body{
+height:100vh;
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#1e293b,#0f172a);
+font-family:Arial;
+color:white;
+}
+
+.container{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+width:350px;
+}
+
+h1{
+margin-bottom:15px;
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:8px;
+font-size:16px;
+margin:5px;
+width:90%;
+}
+
+button{
+padding:10px 18px;
+margin:10px 5px;
+border:none;
+border-radius:8px;
+font-size:15px;
+cursor:pointer;
+background:#38bdf8;
+color:white;
+}
+
+button:hover{
+background:#0ea5e9;
+}
+
+#goalName{
+margin-top:15px;
+font-size:20px;
+color:#facc15;
+}
+
+#countdown{
+font-size:42px;
+margin-top:10px;
+font-weight:bold;
+color:#22c55e;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎯 Study Countdown</h1>
+
+<input type="text" id="goalText" placeholder="Enter Goal (Example: React Revision)">
+
+<input type="date" id="goalDate">
+
+<br>
+
+<button onclick="setGoal()">Set / Edit Goal</button>
+<button onclick="resetGoal()">Reset</button>
+
+<div id="goalName"></div>
+<div id="countdown"></div>
+
+</div>
+
+<script>
+
+let savedGoal = localStorage.getItem("goalText");
+let savedDate = localStorage.getItem("goalDate");
+
+if(savedGoal && savedDate){
+document.getElementById("goalName").innerHTML="Goal: "+savedGoal;
+startCountdown(savedDate);
+}
+
+function setGoal(){
+
+let goal=document.getElementById("goalText").value;
+let date=document.getElementById("goalDate").value;
+
+localStorage.setItem("goalText",goal);
+localStorage.setItem("goalDate",date);
+
+document.getElementById("goalName").innerHTML="Goal: "+goal;
+
+startCountdown(date);
+
+}
+
+function resetGoal(){
+
+localStorage.removeItem("goalText");
+localStorage.removeItem("goalDate");
+
+location.reload();
+
+}
+
+function startCountdown(date){
+
+let end=new Date(date).getTime();
+
+setInterval(function(){
+
+let now=new Date().getTime();
+
+let distance=end-now;
+
+let days=Math.floor(distance/(1000*60*60*24));
+let hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+let minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+let seconds=Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+days+"d "+hours+"h "+minutes+"m "+seconds+"s";
+
+if(distance<0){
+document.getElementById("countdown").innerHTML="🎉 Goal Completed!";
+}
+
+},1000);
+
+}
+
+</script>
+
+</body>
+</html>
